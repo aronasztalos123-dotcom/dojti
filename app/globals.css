@@ -1,0 +1,247 @@
+/* tastemaker · macro: Gallery Grid (+F1 bands) · N2/H3/F1/F4/P4/C2/Ft1/S4
+   mood: premium-industrial · palette: hand-anchored to client references, matrix-verified
+   critique: ShowTell 5 · Phil 5 · Hier 5 · Spec 4 · Restr 4 · Var 5 */
+
+@import "tailwindcss";
+
+/* tastemaker · macro: Gallery Grid (+F1 bands) · N2/H3/F1/F4/P4/C2/Ft1/S4
+   mood: cool-technical · palette: sampled from the DOJ-TI wordmark, matrix-verified
+   client: DOJ-TI Épületgépészet Kft. · Nyíregyháza */
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   DESIGN CONCEPT — "Gerincvezeték" (the riser)
+
+   Variant of the template's "Munkaterület" for a building-services company
+   with a real problem: seventeen years of work and not one photograph of it.
+
+   So the proof changes medium. Épületgépészet is the part of a building you
+   never see — the riser, the gas line, the return leg — and this company's
+   strongest asset is not a picture, it is the list of buildings whose hidden
+   systems they have been trusted with: Liszt Ferenc Airport, Lidl, Bonduelle,
+   OBI. That list goes in the first screen, numbered like a job book, in the
+   slot the template gives to photographs.
+
+   Behind it, the hero ground is an original isometric riser schematic drawn in
+   SVG (components/ui/RiserSchema.tsx). A drawing, openly a drawing — it makes
+   no claim to be their work, which a stock photograph would.
+
+   Two devices carry it:
+     · the reference roster — named buildings in the first screen, running off
+       the right edge, because the proof should not wait for the bottom;
+     · the weight jump — display type sits at 300 and only the words that carry
+       the promise snap to 800, inside the same line.
+
+   ─────────────────────────────────────────────────────────────────────────
+   COLOUR — sampled from the wordmark, which is a blue water droplet and an
+   amber gas flame set into the letters. Both are in the palette and each has
+   exactly one job:
+
+     flare (water blue)  every action, every accent, everywhere
+     signal (gas amber)  the 0–24 ügyelet marker. Nowhere else. Ever.
+
+   That is not a second accent; it is the one place on the site where the
+   colour means something the blue cannot say. Grep for `signal` before adding
+   a use — if it is not the emergency line, it does not get the amber.
+
+   ink and surface are cooled off the template's warm neutrals (#12100E /
+   #F4F2EF) toward blue-black and blue-white. Deliberate: the brief asks for
+   kék-fehér, and a warm frame under a cold accent reads as a hex swap.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@theme {
+  /* ── Structure (dark bands) ─────────────────────────────────────────── */
+  --color-ink: #0d1215;
+  --color-ink-raised: #161d21;
+  --color-ink-line: rgba(255, 255, 255, 0.12);
+
+  /* ── Surfaces (light bands) ─────────────────────────────────────────── */
+  --color-paper: #ffffff;
+  --color-surface: #edf2f5;
+  --color-line: #dbe3e8;
+
+  /* ── Type colours ───────────────────────────────────────────────────────
+     text  17.59:1 on paper · 15.59:1 on surface
+     slate  7.09:1 on paper ·  6.28:1 on surface
+     mist   7.74:1 on ink                                                  */
+  --color-text: #131a1e;
+  --color-slate: #4e5a62;
+  --color-mist: #9ba8b0;
+
+  /* ── Flare — the water blue from the droplet in the wordmark ────────────
+     flare        fill that carries INK labels      8.24:1 vs ink
+     flare-bright hover for those fills            10.16:1 vs ink
+     flare-deep   fill that carries WHITE labels    7.45:1 vs white
+                  AND flare as text on light        7.45:1 on paper / 6.61:1 on surface
+     NOTE: --color-flare is NOT text-safe on white (2.29:1) — it is a fill and
+       a colour for dark bands only. On light surfaces use --color-flare-deep. */
+  --color-flare: #22b8f0;
+  --color-flare-bright: #5acbf7;
+  --color-flare-deep: #0d5a85;
+
+  /* ── Signal — the gas flame from the wordmark. ONE JOB: the 0–24 ügyelet ──
+     8.50:1 vs ink, so it carries ink labels. Never text on light (2.22:1),
+     never an accent, never decoration. See the concept note above.          */
+  --color-signal: #fb9619;
+
+  /* ── Steel — quiet secondary. Neutral cool grey, not a second blue ──────
+     Kept desaturated on purpose: a second saturated blue next to the flare
+     reads as an accident rather than a hierarchy.
+     steel      on ink    7.29:1   (eyebrows, icons on dark)
+     steel-ink  on paper  6.06:1   (links on light)
+     NOTE: steel-ink on ink is 3.11:1 — never use it there.                  */
+  --color-steel: #8aa5b4;
+  --color-steel-ink: #4c6675;
+
+  /* ── Accent glows. Were four hardcoded rgba() literals in the template,
+        which survived every recolour. Tokens now — change once. ─────────── */
+  --glow-hero: rgba(34, 184, 240, 0.16);
+  --glow-close: rgba(34, 184, 240, 0.2);
+  --glow-page: rgba(34, 184, 240, 0.13);
+  --glow-button: rgba(34, 184, 240, 0.55);
+
+  /* ── Type. next/font supplies the real family names (app/layout.tsx) ─── */
+  --font-display: var(--font-display-loaded), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-sans-loaded), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-loaded), ui-monospace, monospace;
+
+  /* Sharp. Rounded corners read consumer-app; square reads trade.
+     The pill is reserved for buttons — it is the one soft shape on the site,
+     which is what makes a button look like a button here. */
+  --radius-plate: 2px;
+  --radius-card: 2px;
+  --radius-input: 2px;
+  --radius-pill: 999px;
+}
+
+@layer base {
+  /* clip, not hidden — hidden breaks position:sticky */
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    overflow-x: clip;
+    background-color: var(--color-paper);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    /* long Hungarian compounds must break rather than overflow */
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+
+  ::selection {
+    background: var(--color-flare);
+    color: var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* ── The type signature ───────────────────────────────────────────────
+     Display runs light; only the emphasised words snap to 800 inside the
+     same line. Mark them with *asterisks* in the source string.
+     line-height 1.02 is above the 1.0 clipping floor — verified with
+     Hungarian descenders (tetőfelújítás, gy, űrlap).                     */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+  .display strong {
+    font-weight: 800;
+    letter-spacing: -0.04em;
+  }
+
+  /* Frosted plate over hero photography. */
+  .glass {
+    background: rgba(13, 18, 21, 0.68);
+    backdrop-filter: blur(18px) saturate(130%);
+    -webkit-backdrop-filter: blur(18px) saturate(130%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  /* Oversized outline wordmark used as a ground layer. The stroke colour is
+     literal: currentColor would resolve to the transparent fill and vanish. */
+  .hollow {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.14);
+  }
+
+  /* Site photos are phone snaps, not studio plates. This grades them onto one
+     film so a mixed set reads as one body of work. */
+  .graded {
+    filter: saturate(0.92) contrast(1.06) brightness(1.02);
+  }
+}
+
+@layer utilities {
+  .container-site {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+  @media (min-width: 768px) {
+    .container-site { padding-inline: 40px; }
+  }
+
+  /* Section rhythm. Pivotal sections get their own moment; connective ones
+     are quieter. Never the same value everywhere. */
+  .section-y { padding-block: clamp(88px, 11vw, 152px); }
+  .section-y-lg { padding-block: clamp(112px, 15vw, 208px); }
+  .section-y-sm { padding-block: clamp(64px, 8vw, 104px); }
+
+  .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+
+  /* Tabular figures for prices, counts and phone numbers. */
+  .tnum { font-variant-numeric: tabular-nums; }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Focus ring — deliberately UNLAYERED.
+
+   Tailwind's utility layer beats anything in @layer base, and `transition-colors`
+   on a link includes `outline-color` in v4 — so a ring declared in base rendered
+   in the inherited text colour and faded in. Unlayered CSS wins over every
+   layer, which is what this rule needs.
+
+   The ring must appear instantly: keyboard users need it on the frame they land.
+   ───────────────────────────────────────────────────────────────────────── */
+*:focus-visible {
+  /* Two-tone. --color-flare is 8.24:1 on ink but 2.29:1 on white, so a
+     single-colour ring is invisible on every light band. The deep outline
+     carries the light bands, the bright halo carries the dark ones. */
+  outline: 2px solid var(--color-flare-deep);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px rgba(34, 184, 240, 0.42);
+  transition-property: none;
+}
+
+/* Form controls. Without this every checked box in the árkalkulátor and the
+   consent box renders in the browser's system blue — close enough to the
+   accent here to look like a bug rather than a coincidence. */
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"],
+progress {
+  accent-color: var(--color-flare-deep);
+}
